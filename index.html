@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>城市天气数据工作台 · 现场抓取</title>
 <script>
+  // 直接打开文件时，转到同时提供地图资源和天气 API 的服务。
+  if (location.protocol === 'file:') {
+    location.replace('https://city-weather-dashboard.onrender.com/' + location.search + location.hash);
+  }
   /* 首屏前定主题与语言，避免闪白 */
   (function () {
     try {

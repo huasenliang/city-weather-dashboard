@@ -227,6 +227,7 @@ function removeCity(name) {
   state.selected = state.selected.filter(c => c.name !== name);
   renderChips();
   refreshFetchState();
+  if (!state.data && !state.selected.length && !state.busy) setStatus('idle', 'status.none');
   markDirty();
 }
 
