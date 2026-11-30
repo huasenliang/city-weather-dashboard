@@ -397,6 +397,7 @@ main {
   cursor: pointer;
 }
 .map-reset:hover { color: var(--ink); background: var(--field-bg-h); }
+.map-note { margin: 8px 0 0; color: var(--ink); font-size: 13px; line-height: 1.6; }
 
 .segmented { display: flex; flex-wrap: wrap; }
 .segmented button {
