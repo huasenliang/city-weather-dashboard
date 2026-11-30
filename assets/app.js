@@ -648,25 +648,6 @@ function renderMain() {
     window.addEventListener('resize', () => state.charts.main && state.charts.main.resize());
   }
 
-  // 末端标签去重叠：末端值太近的系列不标（只标最高、最低和孤立的那条），其余靠 tooltip
-  const endVals = d.cities.map(c => {
-    const arr = c.series[state.varKey] || [];
-    for (let k = arr.length - 1; k >= 0; k--) if (arr[k] !== null) return arr[k];
-    return null;
-  });
-  const order = endVals
-    .map((v, i) => ({ v, i }))
-    .filter(o => o.v !== null)
-    .sort((a, b) => b.v - a.v);
-  const showEnd = new Set();
-  order.forEach((o, k) => {
-    const prev = order[k - 1], next = order[k + 1];
-    const gapUp = prev ? Math.abs(prev.v - o.v) : Infinity;
-    const gapDown = next ? Math.abs(o.v - next.v) : Infinity;
-    // 只标最高、最低两条；其余靠底部图例 + tooltip，避免南三城挤成一坨
-    if (k === 0 || k === order.length - 1) showEnd.add(o.i);
-  });
-
   const series = d.cities.map((c, i) => ({
     name: dn(c.name),
     type: meta.type,
@@ -681,9 +662,9 @@ function renderMain() {
     barGap: '12%',
     emphasis: { focus: 'series' },
     connectNulls: true,
-    // 线末端直接标城市名（比图例少一次眼球往返）
+    labelLayout: { moveOverlap: 'shiftY' },
     endLabel: {
-      show: meta.type === 'line' && showEnd.has(i),
+      show: meta.type === 'line',
       formatter: dn(c.name),
       distance: 7,
       fontSize: 10,
